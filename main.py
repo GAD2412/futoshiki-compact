@@ -1,11 +1,11 @@
 import glob
-n,=glob.glob('/input/*')
-r,*e=open(n).read().split()
-r=int(r)
-*s,f=map(int,e[:r*r+1])
-exec(f"""def x():
- a=s.index(0)
- for s[a] in set(range(r+1))-set(s[a%r::r]+s[a-a%r:][:r]):{'0<s[~r+%s+%s*r]%ss[~r+%s+%s*r]>0 or '*f%(*e[:r*r:-1],)}x()
- s[a]=0""")
-try:x()
-except:print(*s,file=open('out'.join(n.split('in')),'w'))
+line, = glob.glob('/input/*')
+s,*rows = open(line).read().split()
+s = int(s)
+*number, n = map(int, rows[:s*s+ 1])
+exec(f"""def main():
+ key = number.index(0)
+ for number[key] in set(range(s+ 1))-set(number[key%s: :s]+ number[key-key%s:][:s]):{'0<number[~s+%s+%s*s]%s number[~s+%s+%s*s] > 0 or '*n%(*rows[:s*s: - 1],)}main()
+ number[key] = 0""")
+try: main()
+except :print(*number, file = open('out'.join(line.split('in')),'w'))
