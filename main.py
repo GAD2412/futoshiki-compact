@@ -1,9 +1,9 @@
 import os
 file = open(next(os.scandir('/input')))
-rows, lines = [[[int(row) - value for row in sorted(next(file).split('>')) for row in row.split('<') for row in row.split()] for start in range(int(next(file)))] for value in range(2)]
-
+rows = [[int(row) for row in sorted(next(file).split('>')) for row in row.split('<') for row in row.split()] for start in range(int(next(file)))]
+s = [[int(row) - 1 for row in sorted(next(file).split('>')) for row in row.split('<') for row in row.split()] for start in range(int(next(file)))]
 def main():
- for i, j, key, value in lines:
+ for i, j, key, value in s:
   if rows[i][j]> rows[key][value] > 0: return 0
  for row in rows:
   for start in range(len(rows)):
